@@ -5,9 +5,9 @@ What remains of the sounds once you've finished watching or have clicked away? W
 
 This project attempts to address some these issues and create an informational and artistic experience that results from often passive media consumption that occurs (and is encouraged) on a site like YouTube.
 
-To run, install the requirements within a venv:
-1. `pip install -r requirements.txt`
-2. Run `browser.py` to open a browser (Firefox or Chrome) and spend some time watching YouTube (or use it whenever you want to watch). Or just `browser.py -m trending` for trending videos, `browser.py -s 'asmr'` for a search term!
-3. Run `play.py -l keyterm` to begin audio playback of the video collection. 
+To run, install the dependencies:
+1. `uv sync`
+2. Run `uv run browser.py` to open a browser (Firefox or Chrome) and spend some time watching YouTube (or use it whenever you want to watch). Or just `uv run browser.py -m trending` for trending videos, `uv run browser.py -s 'asmr'` for a search term!
+3. Run `uv run play.py -l keyterm` to begin audio playback of the video collection. 
 
 Presented at [soundpedro2024 CHARIVARI](https://soundpedro.art/on-site-event-2024/) at Angels Gate Cultural Center in San Pedro, California.

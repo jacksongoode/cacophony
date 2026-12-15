@@ -17,9 +17,3 @@ dependencies = [
 ]
 readme = "README.md"
 requires-python = ">= 3.8"
-
-[tool.hatch.metadata]
-allow-direct-references = true
-
-[tool.hatch.build.targets.wheel]
-packages = ["src/cacophony"]
