@@ -64,7 +64,7 @@ async def download_media(link, min_dur, max_dur, temp_dir):
     cur_dur = random.randint(min_dur, max_dur)
 
     # Use yt-dlp to fetch video info only, no immediate download
-    audio_format = "opus"
+    audio_format = "wav"
     ydl_opts = {
         "format": "bestaudio",
         "extractaudio": True,

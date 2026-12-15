@@ -47,7 +47,7 @@ class AudioPlayer:
         self.currently_playing = {}
 
         # Server properties
-        self.server = Server(nchnls=2, buffersize=1024, duplex=0)
+        self.server = Server(sr=48000, nchnls=2, buffersize=1024, duplex=0)
 
         # Tracking properties
         self.max_seen = 0
