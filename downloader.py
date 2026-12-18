@@ -1,8 +1,8 @@
 import asyncio
 import os
 import random
-import subprocess
 import tempfile
+import time
 
 import yt_dlp
 from yt_dlp.utils import DownloadError
@@ -147,11 +147,12 @@ async def download_media(link, min_dur, max_dur, temp_dir):
         output.name,
     ]
 
-    try:
-        process = await asyncio.create_subprocess_exec(*command)
-        await process.wait()
-    except subprocess.CalledProcessError as e:
-        logger_dl.error(f"Error processing audio: {e}")
+    # YouTube stream URLs only become valid at available_at
+    await asyncio.sleep(max(0, info_dict.get("available_at", 0) - time.time()))
+
+    process = await asyncio.create_subprocess_exec(*command)
+    if await process.wait() != 0:
+        logger_dl.error(f"Error processing audio: ffmpeg exited {process.returncode}")
         output.close()
         return None, None, None
 

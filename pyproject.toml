@@ -10,7 +10,7 @@ dependencies = [
     "pyo",
     "selenium",
     "webdriver_manager",
-    "yt-dlp",
+    "yt-dlp[default]",
     "aiohttp>=3.9.5",
     "opencv-python>=4.9.0.80",
     "screeninfo>=0.8.1",

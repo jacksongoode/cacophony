@@ -50,9 +50,7 @@ def blur_image(image_data):
     np_array = np.frombuffer(image_data, np.uint8)
     image = cv2.imdecode(np_array, cv2.IMREAD_COLOR)
     blurred = cv2.GaussianBlur(image, (0, 0), 30)
-    fitted_image = fit_image_to_screen(
-        blurred, 1440, 900
-    )  # make 1920x1080 for projection
+    fitted_image = fit_image_to_screen(blurred, screen_width, screen_height)
     smoothed = cv2.blur(fitted_image, (2, 2))
     return smoothed
 
@@ -83,11 +81,9 @@ async def display_thumbnail(image_data, info_dict, stop_event):
         window_name = "cacophony"
         cv2.namedWindow(window_name, cv2.WINDOW_NORMAL)
 
-        # Fullscreen display
-        # cv2.setWindowProperty(
-        #     window_name,
-        #     cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN
-        # )
+        cv2.setWindowProperty(
+            window_name, cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN
+        )
 
         start_time = monotonic()
         frame_delay = 1.0 / FRAME_RATE

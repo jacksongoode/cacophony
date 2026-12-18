@@ -12,7 +12,7 @@ import random
 import time
 
 import orjson
-from pyo import EQ, Adsr, Pan, Server, SfPlayer, STRev, sndinfo
+from pyo import EQ, Adsr, Pan, Server, SfPlayer, STRev, pa_get_output_devices, sndinfo
 
 from downloader import choose_media
 from visual import display_thumbnail
@@ -63,6 +63,10 @@ class AudioPlayer:
 
     def setup_audio_environment(self):
         self.server.deactivateMidi()
+        # pyo picks the raw hw device on Linux; use ALSA's default so audio goes through PipeWire
+        names, indexes = pa_get_output_devices()
+        if "default" in names:
+            self.server.setOutputDevice(indexes[names.index("default")])
         self.server.boot()
         logging.info("Player on!")
 
