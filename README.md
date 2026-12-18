@@ -11,3 +11,5 @@ To run, install the dependencies:
 3. Run `uv run play.py -l keyterm` to begin audio playback of the video collection. 
 
 Presented at [soundpedro2024 CHARIVARI](https://soundpedro.art/on-site-event-2024/) at Angels Gate Cultural Center in San Pedro, California.
+
+<video src="https://github.com/jacksongoode/cacophony/raw/main/assets/cacophony.mp4" controls></video>
